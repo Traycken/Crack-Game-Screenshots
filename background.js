@@ -1,3 +1,4 @@
+importScripts("wishlist.js");
 // Service worker (MV3) : contourne CORS pour appeler l'API Steam storefront
 // et récupérer les détails complets du jeu (Langues, Notes, Prix, Modes, Screenshots, Trailers).
 
@@ -961,6 +962,7 @@ function updateBadgeNotification(hasUpdate, remoteVersion = "") {
   } else {
     chrome.action.setBadgeText({ text: "" });
     chrome.action.setTitle({ title: "Game Sites - Aperçu Screenshots" });
+    updateWatchBadge();
   }
 }
 

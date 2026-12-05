@@ -3028,3 +3028,10 @@ html.lgsp-igg-listing.lgsp-has-custom-bg .tm-page,
 html.lgsp-igg-listing.lgsp-has-custom-bg #tm-main {
     background: transparent !important;
 }
+
+/* Badge Online-Fix (jeux coop / multijoueur) */
+.lgsp-onlinefix-badge { text-decoration: none !important; cursor: default; }
+.lgsp-onlinefix-loading { opacity: 0.6; }
+.lgsp-onlinefix-found { cursor: pointer; background: rgba(22, 163, 74, 0.18) !important; border-color: rgba(22, 163, 74, 0.5) !important; color: #86efac !important; }
+.lgsp-onlinefix-found:hover { background: rgba(22, 163, 74, 0.3) !important; }
+.lgsp-onlinefix-none { opacity: 0.55; }

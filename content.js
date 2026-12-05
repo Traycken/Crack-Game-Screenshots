@@ -1987,6 +1987,34 @@
           modesRow.appendChild(modeBadge);
         });
         wrap.appendChild(modesRow);
+
+        // Jeu coop / multi : vérifie s'il existe une version jouable en ligne sur Online-Fix
+        if (steamData.name && steamData.modes.some((m) => /Multi|Coop|MMO/i.test(m))) {
+          const ofBadge = document.createElement("a");
+          ofBadge.className = "lgsp-steam-badge lgsp-onlinefix-badge lgsp-onlinefix-loading";
+          ofBadge.textContent = "🌐 Online-Fix…";
+          ofBadge.title = "Recherche sur online-fix.me";
+          modesRow.appendChild(ofBadge);
+          chrome.runtime.sendMessage({ type: "ONLINEFIX_LOOKUP", name: steamData.name }, (res) => {
+            void chrome.runtime.lastError;
+            ofBadge.classList.remove("lgsp-onlinefix-loading");
+            if (res && res.url) {
+              ofBadge.href = res.url;
+              ofBadge.target = "_blank";
+              ofBadge.rel = "noopener noreferrer";
+              ofBadge.classList.add("lgsp-onlinefix-found");
+              ofBadge.textContent = "🌐 Dispo sur Online-Fix";
+              ofBadge.title = res.title + " — " + res.url;
+            } else {
+              ofBadge.classList.add("lgsp-onlinefix-none");
+              ofBadge.href = "https://online-fix.me/index.php?do=search&subaction=search&story=" + encodeURIComponent(steamData.name);
+              ofBadge.target = "_blank";
+              ofBadge.rel = "noopener noreferrer";
+              ofBadge.textContent = res && res.error ? "🌐 Online-Fix injoignable" : "🌐 Pas sur Online-Fix";
+              ofBadge.title = res && res.error ? res.error : "Aucun résultat correspondant sur online-fix.me";
+            }
+          });
+        }
       }
 
       // 6. Poids du jeu / Espace disque

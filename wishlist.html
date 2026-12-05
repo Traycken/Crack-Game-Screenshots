@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<title>Wishlist surveillée</title>
+<link rel="icon" href="icons/icon-32.png">
+<link rel="stylesheet" href="wishlist-page.css">
+</head>
+<body>
+  <header class="wl-header">
+    <h1>⭐ Wishlist surveillée</h1>
+    <div class="wl-status" id="watchStatus"></div>
+  </header>
+
+  <main class="wl-main">
+    <section class="wl-panel">
+      <h2>Ajouter un jeu</h2>
+      <div class="wl-row">
+        <input type="text" id="watchSearchInput" placeholder="Nom du jeu, lien Steam (store.steampowered.com/app/…) ou appid">
+        <button type="button" id="watchSearchBtn">Chercher</button>
+      </div>
+      <div id="watchCandidates" class="wl-candidates" hidden></div>
+      <div id="watchMsg" class="wl-msg" hidden></div>
+    </section>
+
+    <section class="wl-panel">
+      <div class="wl-panel-head">
+        <h2>Jeux suivis <span id="watchCount" class="wl-count"></span> <span id="watchSummary" class="wl-summary"></span></h2>
+        <div class="wl-opts">
+          <label><input type="checkbox" id="watchEnabled"> Vérification auto (1 h)</label>
+          <label><input type="checkbox" id="watchFrontPage"> Première page</label>
+          <label><input type="checkbox" id="watchSearch"> Recherche par nom</label>
+          <label title="Uniquement pour les jeux coop / multijoueur (d'après Steam)"><input type="checkbox" id="watchOnlineFix"> Online-Fix (coop/multi)</label>
+          <button type="button" id="watchMarkReadBtn" class="wl-link">Tout marquer lu</button>
+          <button type="button" id="watchRunBtn">🔄 Vérifier maintenant</button>
+        </div>
+      </div>
+      <div id="watchList" class="wl-cards"></div>
+    </section>
+
+  </main>
+  <script src="hls.min.js"></script>
+  <script src="wishlist-page.js"></script>
+</body>
+</html>

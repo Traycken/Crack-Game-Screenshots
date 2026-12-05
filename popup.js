@@ -1279,6 +1279,7 @@ function init() {
   initHardwareSettings();
   initCacheManager();
   initVersionChecker();
+  initWishlistWatch();
 
   if (!chrome.tabs || !chrome.tabs.query) {
     showUnsupported();
@@ -1299,6 +1300,22 @@ function init() {
     } else {
       showUnsupported();
     }
+  });
+}
+
+
+// --- Bouton d'ouverture de la page Wishlist ---
+function initWishlistWatch() {
+  const btn = document.getElementById("wishlistOpenBtn");
+  const badge = document.getElementById("wishlistBadge");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL("wishlist.html") });
+    window.close();
+  });
+  chrome.storage.local.get(["watchHits"], (d) => {
+    const unread = (d.watchHits || []).filter((h) => h.unread).length;
+    if (badge && unread) { badge.textContent = unread; badge.hidden = false; }
   });
 }
 

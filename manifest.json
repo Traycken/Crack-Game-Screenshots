@@ -3,7 +3,7 @@
   "name": "Game Sites - Aperçu Screenshots",
   "version": "2026.10.5.1343",
   "description": "Affiche les captures d'écran, configuration requise, comparateur PC, poids et liens de téléchargement d'un jeu directement sous sa carte sur SkidrowReloaded, IGG-Games et PCGamesTorrents.",
-  "permissions": ["storage", "alarms", "unlimitedStorage", "activeTab"],
+  "permissions": ["storage", "alarms", "notifications", "scripting", "unlimitedStorage", "activeTab"],
   "host_permissions": [
     "<all_urls>",
     "https://www.skidrowreloaded.com/*",
