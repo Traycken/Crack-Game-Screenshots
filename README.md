@@ -68,7 +68,7 @@ Cliquez sur l'étoile ⭐ du popup pour ouvrir la wishlist, ou sur **Ouvrir en g
 
 - **Ajout par nom, lien Steam ou appid** : le nom officiel Steam sert à reconnaître le jeu sur les sites. Vous pouvez ajouter d'autres noms au besoin.
 - **Vérification toutes les heures** de la première page et de la recherche de SkidrowReloaded, IGG-Games et PCGamesTorrents. Une notification apparaît dès qu'un jeu suivi est publié. Seul le post le plus récent est gardé pour chaque site.
-- **Online-Fix** : les jeux coop ou multijoueur sont aussi cherchés sur online-fix.me. Un badge l'indique également sur les cartes des sites.
+- **Online-Fix** *(désactivé par défaut, à activer dans **Paramètres → Online-Fix**)* : les jeux coop ou multijoueur sont aussi cherchés sur online-fix.me. Un badge l'indique également sur les cartes des sites.
 - **Carte détaillée** : avis, prix, français, modes de jeu, trailers, captures, configuration requise et liens de téléchargement. Les liens sont triés par hébergeur favori, par état et par note.
 - **Cloudflare** : quand un site bloque les requêtes en arrière-plan, la page est ouverte dans une fenêtre minimisée le temps de passer la vérification.
 

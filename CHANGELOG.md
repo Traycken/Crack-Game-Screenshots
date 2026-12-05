@@ -2,6 +2,28 @@
 
 ---
 
+## 🚀 Release v2026.12.5.1258 — *Release v2026.12.5.1258* (05/12/2026)
+
+### ✨ Nouvelles fonctionnalités
+- feat(online-fix): disable Online-Fix checks by default and add a settings switch (`ebb67cf`)
+
+### 🚀 Améliorations & Tâches
+- docs(release): update README.md, CHANGELOG.md and DT.md for v2026.12.5.1258
+
+### ⭐ Points forts
+- **Online-Fix désactivé par défaut**, pour la vérification de la wishlist comme pour le badge sur les cartes des sites.
+- **Nouvel interrupteur** dans **Paramètres → Online-Fix**, synchronisé avec la case des options de la wishlist.
+
+### 🔄 Synthèse des Modules Mis à Jour
+- 🎨 **Interface & Vues Web** : `popup.html`
+- ⚡ **Logique & Scripts Serveur** : `content.js, popup.js, wishlist.js, wishlist-page.js`
+- ⚙️ **Configuration** : `manifest.json`
+- 📝 **Documentation & Guides** : `CHANGELOG.md, DT.md, README.md`
+
+> 📊 **Bilan de la Version** : `2 commit(s)` | `9 fichier(s) modifié(s)`
+
+---
+
 ## 🚀 Release v2026.12.5.1253 — *Release v2026.12.5.1253* (05/12/2026)
 
 ### ✨ Nouvelles fonctionnalités
