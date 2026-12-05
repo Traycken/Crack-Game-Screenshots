@@ -202,7 +202,7 @@ async function getWatchState() {
   const d = await chrome.storage.local.get(["watchList", "watchSettings", "watchSeen", "watchHits", "watchStatus"]);
   return {
     list: Array.isArray(d.watchList) ? d.watchList : [],
-    settings: { enabled: true, frontPage: true, search: true, onlineFix: true, ...(d.watchSettings || {}) },
+    settings: { enabled: true, frontPage: true, search: true, onlineFix: false, ...(d.watchSettings || {}) },
     seen: d.watchSeen || {},
     hits: Array.isArray(d.watchHits) ? d.watchHits : [],
     status: d.watchStatus || {},

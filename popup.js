@@ -1280,6 +1280,7 @@ function init() {
   initCacheManager();
   initVersionChecker();
   initWishlistWatch();
+  initOnlineFixToggle();
 
   if (!chrome.tabs || !chrome.tabs.query) {
     showUnsupported();
@@ -1344,6 +1345,21 @@ function initWishlistWatch() {
   chrome.storage.local.get(["watchHits"], (d) => {
     const unread = (d.watchHits || []).filter((h) => h.unread).length;
     if (badge && unread) { badge.textContent = unread; badge.hidden = false; }
+  });
+}
+
+// --- Paramètres : activation de la vérification Online-Fix (désactivée par défaut) ---
+function initOnlineFixToggle() {
+  const toggle = document.getElementById("onlineFixToggle");
+  if (!toggle) return;
+  chrome.storage.local.get(["watchSettings"], (d) => { toggle.checked = Boolean(d.watchSettings?.onlineFix); });
+  toggle.addEventListener("change", () => {
+    chrome.storage.local.get(["watchSettings"], (d) => {
+      chrome.storage.local.set({ watchSettings: { enabled: true, frontPage: true, search: true, ...(d.watchSettings || {}), onlineFix: toggle.checked } });
+    });
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.watchSettings) toggle.checked = Boolean(changes.watchSettings.newValue?.onlineFix);
   });
 }
 

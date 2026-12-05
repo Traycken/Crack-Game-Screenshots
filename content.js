@@ -1989,7 +1989,8 @@
         wrap.appendChild(modesRow);
 
         // Jeu coop / multi : vérifie s'il existe une version jouable en ligne sur Online-Fix
-        if (steamData.name && steamData.modes.some((m) => /Multi|Coop|MMO/i.test(m))) {
+        if (steamData.name && steamData.modes.some((m) => /Multi|Coop|MMO/i.test(m))) chrome.storage.local.get(["watchSettings"], (st) => {
+          if (!st?.watchSettings?.onlineFix) return; // désactivé par défaut (Paramètres → Online-Fix)
           const ofBadge = document.createElement("a");
           ofBadge.className = "lgsp-steam-badge lgsp-onlinefix-badge lgsp-onlinefix-loading";
           ofBadge.textContent = "🌐 Online-Fix…";

@@ -683,7 +683,7 @@ async function repairImages(list) {
 chrome.storage.local.get(["watchList", "watchHits", "watchSettings", "watchStatus"], (d) => {
   renderHits(d.watchHits || []);
   renderList(d.watchList || []);
-  const s = { enabled: true, frontPage: true, search: true, onlineFix: true, ...(d.watchSettings || {}) };
+  const s = { enabled: true, frontPage: true, search: true, onlineFix: false, ...(d.watchSettings || {}) };
   $id("watchEnabled").checked = s.enabled;
   $id("watchFrontPage").checked = s.frontPage;
   $id("watchSearch").checked = s.search;
@@ -709,4 +709,11 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
   if (changes.watchHits) renderHits(changes.watchHits.newValue || []);
   if (changes.watchList || changes.watchHits) renderList(changes.watchList ? changes.watchList.newValue || [] : await getList());
   if (changes.watchStatus) renderStatus(changes.watchStatus.newValue);
+  if (changes.watchSettings) {
+    const s = { enabled: true, frontPage: true, search: true, onlineFix: false, ...(changes.watchSettings.newValue || {}) };
+    $id("watchEnabled").checked = s.enabled;
+    $id("watchFrontPage").checked = s.frontPage;
+    $id("watchSearch").checked = s.search;
+    $id("watchOnlineFix").checked = s.onlineFix;
+  }
 });
