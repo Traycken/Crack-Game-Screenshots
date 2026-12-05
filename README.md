@@ -62,6 +62,16 @@ Dans le popup de l'extension, ouvrez **Paramètres → IGDB · IGG-Games** et re
 
 Après actualisation d'IGG-Games, `Project Zomboid Free Download (v42.21)` devient `Project Zomboid` pour la recherche IGDB. Le lien Steam du jeu correspondant sert ensuite à récupérer les informations, captures HD et vidéos. Les suffixes de version et de DLC situés après `Free Download` sont retirés. Une suite ou un DLC au nom différent n'est pas choisi à la place du jeu demandé. Les liens de téléchargement restent accessibles pendant la recherche ; un accès IGDB manquant ou refusé est indiqué sur la carte.
 
+### ⭐ Wishlist surveillée
+
+Cliquez sur l'étoile ⭐ du popup pour ouvrir la wishlist, ou sur **Ouvrir en grand ↗** pour l'afficher dans un onglet.
+
+- **Ajout par nom, lien Steam ou appid** : le nom officiel Steam sert à reconnaître le jeu sur les sites. Vous pouvez ajouter d'autres noms au besoin.
+- **Vérification toutes les heures** de la première page et de la recherche de SkidrowReloaded, IGG-Games et PCGamesTorrents. Une notification apparaît dès qu'un jeu suivi est publié. Seul le post le plus récent est gardé pour chaque site.
+- **Online-Fix** : les jeux coop ou multijoueur sont aussi cherchés sur online-fix.me. Un badge l'indique également sur les cartes des sites.
+- **Carte détaillée** : avis, prix, français, modes de jeu, trailers, captures, configuration requise et liens de téléchargement. Les liens sont triés par hébergeur favori, par état et par note.
+- **Cloudflare** : quand un site bloque les requêtes en arrière-plan, la page est ouverte dans une fenêtre minimisée le temps de passer la vérification.
+
 ### Fonctions générales
 
 - 📸 **Captures d'écran & Vidéos** : Aperçu direct des galeries d'images et bandes-annonces/trailers (YouTube/Steam/HLS) sous chaque carte de jeu.

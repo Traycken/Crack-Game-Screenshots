@@ -2,6 +2,33 @@
 
 ---
 
+## 🚀 Release v2026.12.5.1253 — *Release v2026.12.5.1253* (05/12/2026)
+
+### ✨ Nouvelles fonctionnalités
+- feat(wishlist): add watched wishlist with hourly site checks and notifications (`3a4e905`)
+- feat(wishlist): popup tab, compact layout, icon actions and rated download links (`f338ec6`)
+
+### 🚀 Améliorations & Tâches
+- chore(manifest): bump version to v2026.12.5.1253 (`fed25bf`)
+- docs(release): update README.md, CHANGELOG.md and DT.md for v2026.12.5.1253
+
+### ⭐ Points forts
+- **Wishlist surveillée** dans le popup (onglet ⭐ élargi) ou en pleine page : ajout par nom, lien Steam ou appid.
+- **Vérification toutes les heures** de SkidrowReloaded, IGG-Games et PCGamesTorrents (première page et recherche), avec notifications.
+- **Online-Fix** pour les jeux coop/multijoueur, aussi en badge sur les cartes des sites.
+- **Cartes détaillées** : infos Steam, trailers, captures, configuration et liens de téléchargement triés par favori, état et note.
+- **Contournement Cloudflare** par fenêtre minimisée.
+
+### 🔄 Synthèse des Modules Mis à Jour
+- 🎨 **Interface & Vues Web** : `popup.html, popup.css, style.css, wishlist.html, wishlist-page.css`
+- ⚡ **Logique & Scripts Serveur** : `background.js, content.js, popup.js, wishlist.js, wishlist-page.js`
+- ⚙️ **Configuration** : `manifest.json`
+- 📝 **Documentation & Guides** : `CHANGELOG.md, DT.md, README.md`
+
+> 📊 **Bilan de la Version** : `4 commit(s)` | `15 fichier(s) modifié(s)`
+
+---
+
 ## 🚀 Release v2026.10.5.1343 — *Release v2026.10.5.1343* (05/10/2026)
 
 ### 🔄 Synthèse des Modules Mis à Jour
