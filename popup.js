@@ -1304,15 +1304,43 @@ function init() {
 }
 
 
-// --- Bouton d'ouverture de la page Wishlist ---
+// --- Onglet Wishlist : agrandit le popup et charge la page en mode compact ---
 function initWishlistWatch() {
   const btn = document.getElementById("wishlistOpenBtn");
   const badge = document.getElementById("wishlistBadge");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    chrome.tabs.create({ url: chrome.runtime.getURL("wishlist.html") });
-    window.close();
-  });
+  const view = document.getElementById("viewWishlist");
+  const frame = document.getElementById("wishlistFrame");
+  const headerTitle = document.getElementById("headerTitle");
+  if (!btn || !view || !frame) return;
+  let previous = null; // vues et titre à restaurer
+
+  const others = () => [...document.querySelectorAll(".popup-view, .popup-footer, .scroll-indicator")].filter((n) => n !== view);
+  const open = () => {
+    previous = { title: headerTitle.textContent, hidden: others().map((n) => [n, n.hidden]) };
+    others().forEach((n) => (n.hidden = true));
+    if (!frame.src) frame.src = chrome.runtime.getURL("wishlist.html?compact=1");
+    view.hidden = false;
+    document.documentElement.classList.add("lgsp-popup-wide");
+    headerTitle.textContent = "⭐ Wishlist surveillée";
+    btn.classList.add("active");
+    btn.title = "Retour";
+  };
+  const close = () => {
+    view.hidden = true;
+    document.documentElement.classList.remove("lgsp-popup-wide");
+    if (previous) {
+      previous.hidden.forEach(([n, h]) => (n.hidden = h));
+      headerTitle.textContent = previous.title;
+    }
+    btn.classList.remove("active");
+    btn.title = "Wishlist surveillée";
+  };
+  btn.addEventListener("click", () => (view.hidden ? open() : close()));
+  // Le bouton Paramètres ferme d'abord la wishlist
+  document.getElementById("settingsToggleBtn")?.addEventListener("click", (e) => {
+    if (!view.hidden) { close(); }
+  }, true);
+
   chrome.storage.local.get(["watchHits"], (d) => {
     const unread = (d.watchHits || []).filter((h) => h.unread).length;
     if (badge && unread) { badge.textContent = unread; badge.hidden = false; }

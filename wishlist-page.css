@@ -115,3 +115,99 @@ button:disabled { opacity: 0.5; cursor: wait; }
 .wl-dl-more { font-size: 12px; padding: 3px 9px; background: none; border: 1px dashed #2d323b; color: #93c5fd; }
 .wl-dl-more:hover { background: #1b2028; }
 .wl-dl[hidden] { display: none; }
+
+/* --- Mode compact (onglet du popup, ~768 × 520) --- */
+.wl-open-full { display: none; text-decoration: none; }
+html.compact body { font-size: 13px; }
+html.compact .wl-header { padding: 8px 12px; gap: 8px; }
+html.compact .wl-header h1 { display: none; }
+html.compact .wl-open-full { display: inline; order: 2; margin-left: auto; }
+html.compact .wl-status { font-size: 11px; }
+html.compact .wl-main { padding: 10px 12px 20px; gap: 10px; }
+html.compact .wl-panel { padding: 10px 12px; border-radius: 8px; }
+html.compact .wl-panel h2 { font-size: 13px; margin-bottom: 8px; }
+html.compact .wl-panel-head { margin-bottom: 8px; gap: 6px; }
+html.compact .wl-opts { gap: 8px; font-size: 11px; }
+html.compact input[type=text] { padding: 6px 10px; }
+html.compact button { padding: 6px 10px; font-size: 12px; }
+html.compact .wl-link { padding: 2px 4px; }
+html.compact .wl-candidates { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+html.compact .wl-cards { gap: 10px; }
+html.compact .wl-card { grid-template-columns: 190px 1fr; gap: 10px; padding: 10px; }
+html.compact .wl-name { font-size: 15px; }
+html.compact .wl-badge { font-size: 11px; padding: 2px 7px; }
+html.compact .wl-site-link strong { flex-basis: 110px; }
+html.compact .wl-site-link { font-size: 12px; }
+html.compact .wl-gallery { grid-template-columns: repeat(4, 1fr); }
+html.compact .wl-desc { font-size: 12px; }
+html.compact .wl-req-cols { grid-template-columns: 1fr; }
+html.compact .wl-lightbox img { max-width: 80vw; }
+html.compact ::-webkit-scrollbar { width: 6px; }
+html.compact ::-webkit-scrollbar-thumb { background: #2d323b; border-radius: 3px; }
+html.compact .wl-header { align-items: center; flex-wrap: nowrap; }
+html.compact .wl-status { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.compact .wl-status .err { display: inline; margin-left: 6px; }
+html.compact .wl-open-full { margin-left: 0; white-space: nowrap; font-size: 12px; }
+html.compact #watchRunBtn { white-space: nowrap; }
+html.compact #watchMarkReadBtn { white-space: nowrap; font-size: 12px; }
+.wl-compact-opts { position: relative; font-size: 12px; }
+.wl-compact-opts summary { cursor: pointer; color: #93c5fd; list-style: none; white-space: nowrap; }
+.wl-compact-opts[open] { z-index: 5; }
+.wl-compact-opts[open] > label { display: flex; }
+.wl-compact-opts > label { display: none; align-items: center; gap: 6px; white-space: nowrap; }
+.wl-compact-opts[open] > label { position: relative; }
+.wl-compact-opts[open] { background: none; }
+.wl-compact-opts .wl-opts-pop { display: none; }
+.wl-compact-opts[open]::before { content: ""; position: fixed; inset: 0; }
+html.compact .wl-panel-head { margin-bottom: 6px; }
+.wl-compact-opts[open] { }
+.wl-compact-opts { display: inline-block; }
+.wl-compact-opts[open] > summary { color: #fff; }
+.wl-compact-opts-pop { position: absolute; top: 24px; left: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: #1b2028; border: 1px solid #2d323b; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); z-index: 10; }
+.wl-compact-opts-pop label { display: flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; }
+html.compact .wl-header { position: sticky; top: 0; z-index: 4; }
+
+/* --- Compact : reprend la palette et la mise en page du popup --- */
+html.compact, html.compact body { background: #1a1a2e; color: #e0e0e0; font-family: -apple-system, "Segoe UI", Arial, sans-serif; }
+html.compact .wl-header { position: sticky; top: 0; background: #1a1a2e; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0 16px 8px; }
+html.compact .wl-main { padding: 8px 16px 16px; max-width: none; }
+html.compact .wl-panel { background: none; border: none; padding: 0; border-radius: 0; }
+html.compact .wl-count { color: #8a8aa0; }
+html.compact input[type=text] { background: #23233f; border: 1px solid #33335a; border-radius: 6px; }
+html.compact input[type=text]:focus { border-color: #00d9ff; }
+html.compact #watchSearchBtn, html.compact #watchRunBtn { background: #00d9ff; color: #10101e; font-weight: 600; border-radius: 6px; }
+html.compact #watchSearchBtn:hover, html.compact #watchRunBtn:hover { background: #33e1ff; }
+html.compact .wl-thumb, html.compact .wl-thumb:hover { background: #000; padding: 0; }
+html.compact .wl-panel-head h2 { text-transform: none; letter-spacing: 0; font-size: 13px; color: #e0e0e0; }
+html.compact .wl-link, html.compact .wl-dl-more { background: none; color: #00d9ff; font-weight: 400; }
+html.compact .wl-link:hover { background: none; }
+html.compact .wl-link.danger { color: #ff6b81; }
+html.compact .wl-status { color: #8a8aa0; }
+html.compact .wl-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; }
+html.compact .wl-card.is-found { border-color: rgba(34,197,94,0.45); box-shadow: inset 3px 0 0 #22c55e; }
+html.compact .wl-site-link { background: rgba(255,255,255,0.04); }
+html.compact .wl-site-link strong, html.compact .wl-name a:hover { color: #00d9ff; }
+html.compact .wl-dl, html.compact .wl-badge { background: #23233f; border-color: #33335a; }
+html.compact .wl-thumb { border-color: #33335a; }
+html.compact .wl-cand { background: #23233f; border-color: #33335a; color: #e0e0e0; font-weight: 400; }
+html.compact .wl-cand:hover { background: #2c2c50; }
+html.compact .wl-compact-opts-pop { background: #23233f; border-color: #33335a; }
+html.compact .wl-compact-opts summary { color: #00d9ff; }
+html.compact ::-webkit-scrollbar { width: 4px; }
+html.compact ::-webkit-scrollbar-thumb { background: #33335a; }
+
+/* --- Boutons icônes des cards --- */
+.wl-card-actions { gap: 6px; }
+.wl-icon-btn, html.compact .wl-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.wl-icon-btn:hover, html.compact .wl-icon-btn:hover { background: rgba(0,217,255,0.15); border-color: rgba(0,217,255,0.5); color: #00d9ff; }
+.wl-icon-btn.steam:hover { background: rgba(102,192,244,0.18); border-color: rgba(102,192,244,0.6); color: #66c0f4; }
+.wl-icon-btn.danger:hover, html.compact .wl-icon-btn.danger:hover { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.5); color: #f87171; }
+
+/* --- Note des hébergeurs --- */
+.wl-dl-tier { font-size: 10px; font-weight: 700; padding: 0 4px; border-radius: 3px; margin-left: 2px; background: #374151; color: #e5e7eb; }
+.wl-dl.tier-S .wl-dl-tier { background: #16a34a; color: #fff; }
+.wl-dl.tier-A .wl-dl-tier { background: #0891b2; color: #fff; }
+.wl-dl.tier-B .wl-dl-tier { background: #ca8a04; color: #fff; }
+.wl-dl.tier-C .wl-dl-tier { background: #c2410c; color: #fff; }
+.wl-dl.tier-D .wl-dl-tier { background: #7f1d1d; color: #fecaca; }
+.wl-dl-fav { color: #facc15; font-size: 12px; }

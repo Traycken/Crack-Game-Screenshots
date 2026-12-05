@@ -1,3 +1,25 @@
+// Mode compact : page chargée dans l'onglet du popup
+const COMPACT = new URLSearchParams(location.search).has("compact");
+if (COMPACT) {
+  document.documentElement.classList.add("compact");
+  // Réorganise pour gagner de la hauteur : actions dans l'en-tête, options repliées
+  const header = document.querySelector(".wl-header");
+  const full = document.getElementById("openFullBtn");
+  const run = document.getElementById("watchRunBtn");
+  const opts = document.querySelector(".wl-opts");
+  const details = document.createElement("details");
+  details.className = "wl-compact-opts";
+  details.innerHTML = "<summary>⚙ Options</summary>";
+  const pop = document.createElement("div");
+  pop.className = "wl-compact-opts-pop";
+  [...opts.querySelectorAll("label")].forEach((l) => pop.appendChild(l));
+  details.appendChild(pop);
+  document.addEventListener("click", (e) => { if (!details.contains(e.target)) details.open = false; });
+  header.insertBefore(details, full);
+  header.insertBefore(run, full);
+  header.insertBefore(document.getElementById("watchMarkReadBtn"), full);
+  document.querySelector(".wl-panel h2").remove(); // « Ajouter un jeu »
+}
 // Page dédiée de la wishlist surveillée (ouverte depuis le popup).
 const $id = (id) => document.getElementById(id);
 const SITE_LABELS = { "www.skidrowreloaded.com": "SkidrowReloaded", "igg-games.com": "IGG-Games", "pcgamestorrents.com": "PCGamesTorrents", "online-fix.me": "Online-Fix" };
@@ -169,7 +191,7 @@ function fillSteamDetails(card, info) {
       gallery.appendChild(t);
     });
     // Une seule rangée de 6 vignettes ; la dernière indique combien de captures restent.
-    const shotSlots = Math.max(0, 6 - Math.min(movies.length, 2));
+    const shotSlots = Math.max(0, (COMPACT ? 4 : 6) - Math.min(movies.length, 2));
     shots.slice(0, shotSlots).forEach((s, i) => {
       const rest = shots.length - shotSlots;
       const last = i === shotSlots - 1 && rest > 0;
@@ -418,6 +440,66 @@ function extractPageDownloads(doc, rawHtml, isIgg) {
   return { pageGameSize, downloadLinks };
 }
 
+// Notes des hébergeurs (identiques aux cards des sites)
+const HOST_EVALUATIONS = {
+  gofile: { name: "GoFile", safety: 10.0, speed: 10.0, tier: "S", desc: "Top DDL : Vitesse max illimitée, 1 clic, aucune pub" },
+  pixeldrain: { name: "Pixeldrain", safety: 9.5, speed: 9.5, tier: "S", desc: "Ultra rapide, direct et très propre" },
+  buzz: { name: "Buzzheavier", safety: 9.0, speed: 9.5, tier: "S", desc: "Très haut débit, direct, sans pub agressive" },
+  buzzheavier: { name: "Buzzheavier", safety: 9.0, speed: 9.5, tier: "S", desc: "Très haut débit, direct, sans pub agressive" },
+  mediafire: { name: "MediaFire", safety: 9.5, speed: 8.5, tier: "S", desc: "Très propre et fiable, débit rapide" },
+  mega: { name: "Mega", safety: 9.0, speed: 8.5, tier: "A", desc: "Rapide et sécurisé (quota de 5 Go/IP)" },
+  "1fichier": { name: "1Fichier", safety: 8.0, speed: 9.0, tier: "A", desc: "Vitesse max fibre (attente entre 2 fichiers gratuits)" },
+  torrent: { name: "Torrent", safety: 8.5, speed: 8.5, tier: "A", desc: "P2P direct sans pub (dépend des seeders)" },
+  datanodes: { name: "Datanodes", safety: 7.5, speed: 8.0, tier: "B", desc: "Bon débit, navigation simple" },
+  rootz: { name: "Rootz", safety: 7.5, speed: 8.0, tier: "B", desc: "Bon débit, simple d'accès" },
+  multi: { name: "Multi Links", safety: 8.0, speed: 7.5, tier: "B", desc: "Multi-hébergeurs (permet de choisir son miroir)" },
+  multiup: { name: "MultiUp", safety: 8.0, speed: 7.5, tier: "B", desc: "Multi-hébergeurs (permet de choisir son miroir)" },
+  megaup: { name: "MegaUp", safety: 6.5, speed: 7.5, tier: "B", desc: "Bon débit mais compte à rebours 5s et popups" },
+  send: { name: "SendCM", safety: 7.0, speed: 7.0, tier: "B", desc: "Vitesse correcte, quelques redirections" },
+  sendcm: { name: "SendCM", safety: 7.0, speed: 7.0, tier: "B", desc: "Vitesse correcte, quelques redirections" },
+  bowfile: { name: "Bowfile", safety: 6.5, speed: 6.5, tier: "C", desc: "Débit moyen, pubs modérées" },
+  mirage: { name: "FileMirage", safety: 6.0, speed: 6.5, tier: "C", desc: "Pages intermédiaires, débit moyen" },
+  filemirage: { name: "FileMirage", safety: 6.0, speed: 6.5, tier: "C", desc: "Pages intermédiaires, débit moyen" },
+  "1cloudfile": { name: "1CloudFile", safety: 5.5, speed: 6.0, tier: "C", desc: "Débit moyen, publicités" },
+  freedlink: { name: "Freedlink", safety: 5.0, speed: 5.0, tier: "C", desc: "Débit limité, publicités" },
+  frdl: { name: "Freedlink", safety: 5.0, speed: 5.0, tier: "C", desc: "Débit limité, publicités" },
+  vikingfile: { name: "VikingFile", safety: 5.0, speed: 5.0, tier: "C", desc: "Débit modéré" },
+  wdho: { name: "WDHO", safety: 4.5, speed: 4.5, tier: "D", desc: "Site avec compteurs et débit variable" },
+  wdfiles: { name: "WDHO", safety: 4.5, speed: 4.5, tier: "D", desc: "Site avec compteurs et débit variable" },
+  hexload: { name: "Hexload", safety: 4.0, speed: 4.5, tier: "D", desc: "Nombreuses pubs et débit limité" },
+  usersdrive: { name: "Usersdrive", safety: 3.5, speed: 4.0, tier: "D", desc: "Faux boutons et captchas" },
+  clicknupload: { name: "Clicknupload", safety: 3.0, speed: 4.0, tier: "D", desc: "Redirections agressives et popups" },
+  dailyupload: { name: "DailyUploads", safety: 3.0, speed: 3.5, tier: "D", desc: "Publicités trompeuses et redirections" },
+  mixdrop: { name: "Mixdrop", safety: 3.0, speed: 3.0, tier: "D", desc: "Lent et popups fréquents" },
+  downmediaload: { name: "DownMediaLoad", safety: 2.5, speed: 3.0, tier: "D", desc: "Redirections multiples et captchas invasifs" },
+  chomikuj: { name: "Chomikuj", safety: 2.0, speed: 2.0, tier: "D", desc: "Payant au Mo ou débit bloqué" },
+  rapidgator: { name: "Rapidgator", safety: 3.0, speed: 1.5, tier: "D", desc: "Vitesse très bridée (50 Ko/s en gratuit)" },
+  nitroflare: { name: "Nitroflare", safety: 3.0, speed: 1.5, tier: "D", desc: "Vitesse très bridée sans abonnement" },
+  ddownload: { name: "DDownload", safety: 3.0, speed: 1.5, tier: "D", desc: "Vitesse très bridée en gratuit" },
+};
+
+function getHostEvaluation(hostName, urlStr) {
+  const raw = `${hostName || ""} ${urlStr || ""}`.toLowerCase();
+  // Clé la plus longue d'abord : « megaup » ne doit pas être pris pour « mega »
+  for (const [key, val] of Object.entries(HOST_EVALUATIONS).sort((x, y) => y[0].length - x[0].length)) {
+    if (raw.includes(key)) {
+      const score = (val.safety * 0.5) + (val.speed * 0.5);
+      return { ...val, score };
+    }
+  }
+  return {
+    name: hostName || "Hébergeur",
+    safety: 5.0,
+    speed: 5.0,
+    score: 5.0,
+    tier: "C",
+    desc: "Hébergeur standard",
+  };
+}
+
+let favoriteHosts = new Set();
+chrome.storage.local.get(["favoriteHosts"], (r) => { favoriteHosts = new Set((r.favoriteHosts || []).map((h) => String(h).toUpperCase().trim())); });
+
 const DL_CACHE_KEY = "watchDownloads";
 const DL_TTL = 6 * 60 * 60 * 1000;
 const dlPending = new Map();
@@ -461,27 +543,35 @@ function renderDownloads(container, hit, data) {
     return;
   }
   if (data.size) container.appendChild(el("span", "wl-dl-size", "💾 " + esc(data.size)));
-  const VISIBLE = 8;
+  const VISIBLE = COMPACT ? 5 : 8;
   let moreBtn = null;
   // Les liens morts passent en fin de liste dès que leur statut est connu
   const reorder = () => {
     const nodes = [...container.querySelectorAll(".wl-dl")];
-    const rank = (n) => (n.classList.contains("st-alive") ? 0 : n.classList.contains("st-dead") ? 3 : n.classList.contains("wl-dl-uploading") ? 2 : 1);
-    nodes.sort((a, b) => rank(a) - rank(b)).forEach((n, i) => {
+    // Favoris ⭐ d'abord, puis liens morts / en upload à la fin, puis meilleure note
+    const group = (n) => (n.classList.contains("st-dead") ? 2 : n.classList.contains("wl-dl-uploading") ? 1 : 0);
+    nodes.sort((a, b) => (b.dataset.fav - a.dataset.fav) || (group(a) - group(b)) || (b.dataset.score - a.dataset.score)).forEach((n, i) => {
       container.insertBefore(n, moreBtn);
       n.hidden = !container.classList.contains("expanded") && i >= VISIBLE;
     });
   };
   links.forEach((l) => {
     if (l.isUploading || !l.url) {
-      container.appendChild(el("span", "wl-dl wl-dl-uploading", esc(linkHostName(l)) + " · en cours d'upload"));
+      const up = el("span", "wl-dl wl-dl-uploading", esc(linkHostName(l)) + " · en cours d'upload");
+      up.dataset.score = getHostEvaluation(l.host, l.rawUrl).score;
+      up.dataset.fav = 0;
+      container.appendChild(up);
       return;
     }
-    const a = el("a", "wl-dl", '<span class="wl-dl-dot"></span>' + esc(linkHostName(l)));
+    const ev = getHostEvaluation(l.host, l.url);
+    const fav = favoriteHosts.has(String(l.host || "").toUpperCase().trim());
+    const a = el("a", "wl-dl tier-" + ev.tier, (fav ? '<span class="wl-dl-fav">★</span>' : '<span class="wl-dl-dot"></span>') + esc(linkHostName(l)) + '<span class="wl-dl-tier">' + ev.tier + "</span>");
+    a.dataset.score = ev.score;
+    a.dataset.fav = fav ? 1 : 0;
     a.href = l.url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    a.title = (l.filename ? l.filename + "\n" : "") + l.url;
+    a.title = ev.name + " — note " + ev.score.toFixed(1) + "/10 (sécurité " + ev.safety + ", vitesse " + ev.speed + ")\n" + ev.desc + "\n" + (l.filename ? l.filename + "\n" : "") + l.url;
     container.appendChild(a);
     if (!l.url.startsWith("magnet:")) {
       chrome.runtime.sendMessage({ type: "CHECK_DOWNLOAD_LINK", url: l.url, host: l.host }).then((st) => {
@@ -506,6 +596,12 @@ function renderDownloads(container, hit, data) {
   }
   reorder();
 }
+
+const ICONS = {
+  steam: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.04l5.35 2.21a2.83 2.83 0 0 1 1.6-.49l2.39-3.46v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43a2.84 2.84 0 0 1-5.62.6L2.22 14.5A10 10 0 1 0 12 2Zm-4.53 15.2-1.23-.51a2.13 2.13 0 1 0 1.17-2.92l1.27.53a1.57 1.57 0 1 1-1.21 2.9Zm9.28-7.42a2.52 2.52 0 1 0-2.52 2.52 2.52 2.52 0 0 0 2.52-2.52Zm-4.4 0a1.89 1.89 0 1 1 1.89 1.89 1.89 1.89 0 0 1-1.9-1.89Z"/></svg>',
+  tag: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/><path d="M15 14h4M17 12v4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',
+};
 
 function timeAgo(t) {
   const m = Math.round((Date.now() - t) / 60000);
@@ -533,7 +629,7 @@ function renderList(list) {
     const body = el("div", "wl-card-body");
     body.innerHTML =
       '<div class="wl-card-top"><h3 class="wl-name">' + (item.appId ? '<a href="https://store.steampowered.com/app/' + esc(item.appId) + '/" target="_blank" rel="noopener noreferrer">' + esc(item.name) + "</a>" : esc(item.name)) + "</h3>" +
-      '<div class="wl-card-actions">' + (item.appId ? '<a class="wl-link" href="https://store.steampowered.com/app/' + esc(item.appId) + '/" target="_blank" rel="noopener noreferrer">Steam ↗</a>' : "") + '<button type="button" class="wl-link" data-act="alias">＋ autre nom</button><button type="button" class="wl-link danger" data-act="del">Retirer</button></div></div>' +
+      '<div class="wl-card-actions">' + (item.appId ? '<a class="wl-icon-btn steam" href="https://store.steampowered.com/app/' + esc(item.appId) + '/" target="_blank" rel="noopener noreferrer" title="Voir sur Steam" aria-label="Voir sur Steam">' + ICONS.steam + "</a>" : "") + '<button type="button" class="wl-icon-btn" data-act="alias" title="Ajouter un autre nom à reconnaître" aria-label="Ajouter un autre nom">' + ICONS.tag + '</button><button type="button" class="wl-icon-btn danger" data-act="del" title="Retirer de la wishlist" aria-label="Retirer">' + ICONS.trash + "</button></div></div>" +
       (item.aliases?.length ? '<div class="wl-alias">Aussi : ' + esc(item.aliases.join(", ")) + "</div>" : "") +
       '<div class="wl-meta">' + (item.appId ? badge("Chargement des infos Steam…", "muted") : "") + "</div>" +
       '<div class="wl-sites">' + (hits.length
@@ -568,6 +664,7 @@ function renderStatus(st) {
   const date = new Date(st.lastRun).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
   const errs = Object.entries(st.sites || {}).filter(([, s]) => s.errorCount)
     .map(([h, s]) => '<span class="err">⚠️ ' + esc(SITE_LABELS[h] || h) + " : " + esc(s.errors[0]) + (s.errorCount > 1 ? " (+" + (s.errorCount - 1) + ")" : "") + "</span>");
+  el.title = "Dernière vérification : " + date + " — " + (st.newHits || 0) + " nouveau(x)" + Object.entries(st.sites || {}).filter(([, s]) => s.errorCount).map(([h, s]) => "\n⚠️ " + (SITE_LABELS[h] || h) + " : " + s.errors[0]).join("");
   el.innerHTML = "Dernière vérification : " + date + " — " + (st.newHits || 0) + " nouveau(x)" + errs.join("");
 }
 

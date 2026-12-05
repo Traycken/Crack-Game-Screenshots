@@ -1407,3 +1407,11 @@ button:hover {
 /* --- Bouton Wishlist --- */
 .watch-open-btn { margin-left: auto; margin-right: 6px; position: relative; font-size: 15px; line-height: 1; }
 .watch-badge { position: absolute; top: -4px; right: -4px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 7px; background: #16a34a; color: #fff; font-size: 9px; font-weight: 700; line-height: 14px; text-align: center; }
+
+/* --- Onglet Wishlist : popup élargi (Chrome plafonne à 800 × 600) --- */
+html.lgsp-popup-wide, html.lgsp-popup-wide body { width: 768px; }
+html.lgsp-popup-wide body { overflow: hidden; }
+html.lgsp-popup-wide { overflow: hidden; }
+html.lgsp-popup-wide .scroll-indicator { display: none !important; }
+#viewWishlist iframe { display: block; width: calc(100% + 32px); margin: 0 -16px -16px; height: 548px; border: 0; background: #1a1a2e; }
+.watch-open-btn.active { transform: none; }
