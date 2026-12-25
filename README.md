@@ -98,3 +98,7 @@ Cliquez sur l'étoile ⭐ du popup pour ouvrir la wishlist, ou sur **Ouvrir en g
 ### 🧰 Technologies utilisées
 
 [![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat-square&logo=javascript&logoColor=%23F7DF1E)](https://developer.mozilla.org/fr/docs/Web/JavaScript) [![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/fr/docs/Web/HTML) [![CSS](https://img.shields.io/badge/css-%23663399.svg?style=flat-square&logo=css&logoColor=white)](https://developer.mozilla.org/fr/docs/Web/CSS) [![Git](https://img.shields.io/badge/git-%23F05033.svg?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/) [![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=flat-square&logo=github&logoColor=white)](https://github.com/)
+
+## Crédits
+
+- [hls.js](https://github.com/video-dev/hls.js) 1.5.17 (`hls.min.js`), pour la lecture des vidéos HLS, sous [licence Apache 2.0](hls.LICENSE.txt).
