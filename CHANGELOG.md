@@ -107,8 +107,6 @@
 
 # 📜 Historique des Changements (CHANGELOG.md)
 
-Journal automatique généré lors de chaque synchronisation par Auto-Git Push Server.
-
 ---
 
 ### 📅 Mise à jour du 16/09/2026 à 17:46:42
